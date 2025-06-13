@@ -1,0 +1,103 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+.name{
+    color: white;
+}
+
+.skill-title{
+     color: white;
+}
+
+.hero-section{
+    max-width: 850px;
+     border: 2px solid yellow;
+     margin: auto;
+}
+
+.hero-section-left{
+    background-color: #0D1321;
+    /* height: 400px; */
+    max-width: 620px;
+    border: 2px solid red;
+    padding: 40px 20px;
+    font-family: 'Roboto', sans-serif;
+}
+.hero-section-right{
+   max-width: 230px;
+   border: 2px solid yellow;
+}
+
+.icon{
+    width: 24px;
+    height: 24px;
+}
+
+.yb{
+ color: red;
+}
+.insta{
+ color: rgb(239, 121, 203);
+}
+.fb{
+ color:rgb(77, 77, 227);
+}
+.ln{
+ color:rgb(90, 225, 240);
+}
+.twitter{
+ color:rgb(90, 225, 240);
+}
+
+.social-icons{
+   height: 30px;
+   width: 200px;
+   background-color:whitesmoke ;
+   border-radius: 50px;
+   margin-block: 20px;
+   display: flex;
+   justify-content: space-around;
+   align-items: center;
+   padding: 0 5px;
+   
+}
+
+.github-resume{
+    width: 170px;
+    /* border: 2px solid red; */
+     height: 30px;
+    border-radius: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: cennter;
+}
+
+.github{
+    color: black;
+
+}
+.btn{
+    height: 100%;
+    width: 80%;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.two-icons{
+   height: 15px;
+}
+
+.para{
+    align-self: center;
+    font-size: 12px;
+}
+.intro{
+    color:white;
+    margin-block: 20px;
+}
