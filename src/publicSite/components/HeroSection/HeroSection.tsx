@@ -8,7 +8,7 @@ import { Linkedin } from 'lucide-react';
 import { Twitter } from 'lucide-react';
 import { Github } from 'lucide-react';
 import { FileUser } from 'lucide-react';
-
+import myImg from '../../../assets/myImg.png';
 export default function HeroSection() {
   return (
     <div className="hero-section">
@@ -49,8 +49,8 @@ export default function HeroSection() {
  functionality with clean, responsive design
              </p>
     </div>
-    <div className="hero-sectin-right">
-
+    <div className="hero-section-right">
+           <img src={myImg} alt="" className='myImg' />
     </div>
     </div>
   )
