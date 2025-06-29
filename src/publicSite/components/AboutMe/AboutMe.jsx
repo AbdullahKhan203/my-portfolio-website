@@ -1,62 +1,3 @@
-// import React from 'react'
-// import './aboutme.css';
-// import styled from 'styled-components';
-
-// import myImage from '../../../assets/myImg.png'
-// const AboutMe = () => {
-//     const Container=styled.div`
-//      max-width: 960px;
-//     margin: auto;
-//     border: 2px solid red;
-//     height: max-content;
-//     `
-
-//     const Heading=styled.div`
-//     width: 100%;
-
-//     display: flex;
-//     justify-content: center;
-//     align-items: center;
-//     `
-
-//   return (
-//     <Container>
-//         <Heading>
-//             <hr />
-//             <h1>About <span>Me</span></h1>
-//             <hr  />
-//         </Heading>
-//         <p className='para'>Allow me to introduce MYSELF</p>
-       
-//         <div className="intro-section">
-//   <div className="imgContainer">
-//     <img className="my-img" src={myImage} alt="my image" />
-//   </div>
-//   <div className="introduction">
-//        I am Abdullah Khan, a dedicated Frontend
-//  Developer with a strong foundation in web and
-//  app development. I hold a Bachelor's degree in
-//  Computer Science from Govt. Municipal Degree
-//  College, Faisalabad.
-//  Over the course of my academic journey, I
-//  have honed my skills in HTML, CSS, JavaScript,
-//  and React.js. I am passionate about building
-//  dynamic, user-friendly interfaces and
-//  seamless digital experiences. My goal is to
-//  contribute to impactful projects that combine
-//  functionality with clean, responsive design
-//   </div>
-// </div>
-
-        
-//     </Container>
-//   )
-// }
-
-// export default AboutMe
-
-
-
 import React from 'react';
 import styled, { keyframes } from 'styled-components';
 import myImage from '../../../assets/myImg.png';
@@ -74,7 +15,7 @@ const blink = keyframes`
 const Container = styled.div`
   max-width: 850px;
   margin: auto;
-  border: 2px solid red;
+  /* border: 2px solid red; */
   height: max-content;
   overflow: hidden;
 `;
