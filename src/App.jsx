@@ -1,5 +1,7 @@
 import './App.css'
 import AboutMe from './publicSite/components/AboutMe/AboutMe'
+import ContactForm from './publicSite/components/ContactForm/ContactForm'
+import Footer from './publicSite/components/footer/Footer'
 import HeroSection from './publicSite/components/HeroSection/HeroSection'
 import Navbar from './publicSite/components/navbar/Navbar'
 import Projects from './publicSite/components/Projects/Projects'
@@ -11,11 +13,13 @@ function App() {
   return (
   <>
   {/* <Navbar /> */}
-  {/* <HeroSection/>
-  <TimeLine/> */}
+  <HeroSection/>
+   {/*<TimeLine/> */}
   {/* <AboutMe /> */}
   {/* <Skills /> */}
-  <Projects />
+  {/* <Projects /> */}
+   {/* <ContactForm /> */}
+   {/* <Footer /> */}
   </>
   )
 }
