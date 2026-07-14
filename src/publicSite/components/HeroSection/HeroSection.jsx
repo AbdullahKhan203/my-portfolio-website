@@ -78,7 +78,8 @@ import myImg from "../../../assets/myImg.png";
 // import styled from "styled-components";
 
 export const HeroWrapper = styled.div`
-  background-color: #0d1321;
+  background-color: ${props => props.mode === 'dark' ? '#0d1321' : '#90E0EF'};
+  /* background-color: #90E0EF; */
   max-width: 960px;
   margin: auto;
   display: flex;
@@ -91,7 +92,7 @@ export const HeroWrapper = styled.div`
 `;
 
 export const Left = styled.div`
-  background-color: #0d1321;
+  background-color: ${props => props.mode === 'dark' ? '#0d1321' : '#90E0EF'};
   max-width: 850px;
   padding: 40px 20px;
   font-family: "Roboto", sans-serif;
@@ -108,7 +109,7 @@ export const Left = styled.div`
 `;
 
 export const Right = styled.div`
-  background-color: #0d1321;
+  background-color: ${props => props.mode === 'dark' ? '#0d1321' : '#90E0EF'};
   width: 100%;
   display: flex;
   align-items: center;
@@ -117,7 +118,7 @@ export const Right = styled.div`
 `;
 
 export const Name = styled.h1`
-  color: white;
+  color: ${props => props.mode === 'dark' ? 'white' : 'black'};
 
   @media (max-width: 480px) {
     font-size: 26px;
@@ -125,7 +126,7 @@ export const Name = styled.h1`
 `;
 
 export const SkillTitle = styled.h1`
-  color: white;
+  color: ${props => props.mode === 'dark' ? 'white' : 'black'};
   height: 50px;
   position: relative;
   @media (max-width: 480px) {
@@ -141,7 +142,7 @@ export const SkillTitle = styled.h1`
      display: inline-block;
     width: 2px;
     height: 40px;
-    background-color: white;
+    background-color: ${props => props.mode === 'dark' ? 'white' : 'black'};
     margin-left: 4px;
     align-self: ceter;
     position: absolute;
@@ -153,7 +154,8 @@ export const SkillTitle = styled.h1`
 export const SocialIcons = styled.div`
   height: 30px;
   width: 200px;
-  background-color: whitesmoke;
+  background-color: ${props => props.mode === 'dark' ? 'whitesmoke' : 'black'};
+  /* background-color: whitesmoke; */
   border-radius: 50px;
   margin-block: 20px;
   display: flex;
@@ -207,8 +209,10 @@ export const Button = styled.button`
   background: none;
   border: none;
   cursor: pointer;
-  background-color: white;
+  background-color: ${props => props.mode === 'dark' ? 'white' : 'black'};
+  color: ${props => props.mode === 'dark' ? 'black' : 'whitesmoke'};
   padding: 0px 6px;
+
   .two-icons {
     height: 15px;
     align-self: center;
@@ -217,11 +221,12 @@ export const Button = styled.button`
 
 export const Para = styled.p`
   font-size: 12px;
-  margin-left: 4px;
+  /* margin-left: 4px; */
+  
 `;
 
 export const Intro = styled.p`
-  color: white;
+  color: ${props => props.mode === 'dark' ? 'white' : 'black'};
   margin-block: 20px;
 `;
 
@@ -238,9 +243,12 @@ export const MyImage = styled.img`
 `;
 
 
-const HeroSection = () => {
+const HeroSection = (props) => {
  const spanRef = useRef(null);
-
+  const {mode}=props
+   console.log(mode);
+    
+  
   useEffect(() => {
     const span = spanRef.current;
     const word = "Frontend Developer";
@@ -279,11 +287,11 @@ const HeroSection = () => {
 
   return (
     <HeroWrapper>
-      <Left>
-        <Name>Hey, I am Abdullah Khan</Name>
-        <SkillTitle><span className="skillTitle"  ref={spanRef}></span></SkillTitle>
+      <Left  mode={mode}>
+        <Name  mode={mode}>Hey, I am Abdullah Khan</Name>
+        <SkillTitle  mode={mode}><span className="skillTitle"  ref={spanRef}></span></SkillTitle>
 
-        <SocialIcons>
+        <SocialIcons  mode={mode}>
           <YoutubeIcon className="yb" />
           <InstagramIcon className="insta" />
           <FacebookIcon className="fb" />
@@ -292,17 +300,21 @@ const HeroSection = () => {
         </SocialIcons>
 
         <GithubResume>
-          <Button>
+          <Button mode={mode}>
+            <span>
             <Github className="two-icons" />
+            </span>
             <Para>Github</Para>
           </Button>
-          <Button>
+          <Button mode={mode}>
+            <span>
             <FileUser className="two-icons" />
+            </span>
             <Para>Resume</Para>
           </Button>
         </GithubResume>
 
-        <Intro>
+        <Intro  mode={mode}>
           I am Abdullah Khan, a dedicated Frontend Developer with a strong
           foundation in web and app development. I hold a Bachelor's degree in
           Computer Science from Govt. Municipal Degree College, Faisalabad.
@@ -314,7 +326,7 @@ const HeroSection = () => {
         </Intro>
       </Left>
 
-      <Right>
+      <Right  mode={mode}>
         <MyImage src={myImg} alt="Abdullah Khan" />
       </Right>
     </HeroWrapper>

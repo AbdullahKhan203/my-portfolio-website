@@ -1,7 +1,8 @@
 import React from 'react'
 import styled, { keyframes } from 'styled-components'
 import flipkart from '../../../assets/flipkart.png'
-const Projects = () => {
+const Projects = (props) => {
+  const {mode}=props
     const blink=keyframes`
         0%,100%{
          opacity: 1;
@@ -15,6 +16,7 @@ const Projects = () => {
      const Container = styled.div`
   max-width: 850px;
   margin: auto;
+  background-color: ${props => props.mode === 'dark' ? '#0d1321' : '#90E0EF'};;
   /* border: 2px solid red; */
  
 `;
@@ -23,11 +25,12 @@ const Projects = () => {
   display: flex;
   justify-content: center;
   align-items: center;
-
+color:  ${props => props.mode === 'dark' ? 'white' : 'black'};
   h1 {
     margin: 0 10px;
     font-family: 'Poppins', serif;
-
+     color:  ${props => props.mode === 'dark' ? 'white' : 'black'};
+     /* color: yellow; */
     span {
       /* Uncomment to add blinking animation */
       animation: ${blink} 1s infinite; 
@@ -40,6 +43,8 @@ const Projects = () => {
     flex: 1;
     border: none;
     border-top: 1px solid #ccc;
+    color:  ${props => props.mode === 'dark' ? 'white' : 'black'};
+
   }
 `;
 
@@ -48,7 +53,7 @@ const ProjectContainer = styled.div`
   flex-wrap: wrap;
   gap: 10px;
   width: 100%;
-  /* padding-inline:20px ; */
+  padding-block:20px ;
  
   @media (max-width:830px) {
     padding-left: 80px;
@@ -84,66 +89,6 @@ const ProjectContainer = styled.div`
  
 `;
 
-// const ProjectCard = styled.div`
-//   flex: 1 1 200px;
-//   min-width: 150px;
-//   max-width: 210px;
-//   height: 200px;
-//   width: 200px;
-//   box-sizing: border-box;
-//   border: 1px solid #333;
-//   border-radius: 10px;
-//   position: relative;
-//   overflow: hidden; /* prevents ::after from leaking */
-//   /* background-image: url(${props => props.bg}); */
-//   background-repeat: no-repeat;
-//   background-size: cover;
-  
-//   /* > * {
-//     position: relative;
-//     z-index: 2; 
-//   } */ 
-
-//     h1{
-//       position: absolute;
-//       height: 100%;
-//       width: 100%;
-//       inset: 0;
-//       background: rgba(90, 234, 7, 0.5);
-//     color: white;
-//     font-size: 20px;
-   
-//   /* display: flex;
-//   align-items: flex-end;
-//   justify-content: center; */
-//   opacity: 0;
-//   transition: opacity 0.3s ease;
-//    /* z-index: 1; */
-//     }
-
-//     &:hover h1{
-//        opacity: 0.4;
-//     }
-
-//     span{
-//       position: absolute;
-//       color: pink;
-//       text-align: center;
-//       margin-top: 100px;
-//     }
-
-//   @media (max-width: 500px) {
-//     width: 80%;
-//     max-width: none;
-//     min-width: 0;
-//     flex: 0 0 auto;
-//   }
-
-//   @media (max-width: 450px) {
-//     width: 90%;
-//   }
-// `;
-
 
 
 const ProjectCard = styled.div`
@@ -175,6 +120,7 @@ const ProjectCard = styled.div`
     /* padding: 8px 5px; */
     opacity: 0;
     transition: opacity 0.3s ease;
+    /* color:  ${props => props.mode === 'dark' ? 'white' : 'black'}; */
   }
 
   &:hover h1 {
@@ -265,13 +211,13 @@ const ProjectCard = styled.div`
 
 
   return (
-    <Container>
-        <Heading>
-        <hr />
-        <h1>
+    <Container mode={mode}>
+        <Heading mode={mode}>
+        <hr  mode={mode} />
+        <h1  mode={mode}>
           MY <span>Portfolio</span>
         </h1>
-        <hr />
+        <hr  mode={mode}/>
       </Heading>
        <ProjectContainer>
         {data.map((card) => (

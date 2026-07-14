@@ -14,17 +14,19 @@ const blink = keyframes`
 const Container=styled.div`
       max-width: 850px;
       margin: auto;
+      background-color:  ${props => props.mode === 'dark' ? '#0d1321' : '#90E0EF'};
+      /* color: ${props => props.mode === 'dark' ? 'white' : 'black'}; */
 `;
 const Heading = styled.div`
   width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
-
+  color:  ${props => props.mode === 'dark' ? 'white' : 'black'};;
   h1 {
     margin: 0 10px;
     font-family: 'Poppins', serif;
-
+ color:  ${props => props.mode === 'dark' ? 'white' : 'black'};
     span {
       /* Uncomment to add blinking animation */
       animation: ${blink} 1s infinite; 
@@ -36,14 +38,17 @@ const Heading = styled.div`
   hr {
     flex: 1;
     border: none;
-    border-top: 1px solid #ccc;
+    border-width: 0.1px ;
+    border-style:solid;
+
+     border-color: ${props => props.mode === 'dark' ? 'white' : 'black'};
   }
 `;
 
 
 const Form=styled.form`
 width:100%;
-border: 2px solid red;
+/* border: 2px solid red; */
  padding: 1rem;
  display: flex;
  height: max-content;
@@ -60,19 +65,28 @@ export const StyledInput = styled.input`
   width: 100%;
   height: 40px;
   font-size: 16px;
-  color: black;
+  color: ${props => props.mode === 'dark' ? 'white' : 'black'};
   padding: 0 10px;
   background: transparent;
-  border: 1.2px solid black;
+  border-width: 1.2px;
+  border-style: solid;
+  border-color:${props => props.mode === 'dark' ? 'white' : 'black'} ;
+
   outline: none;
   border-radius: 5px;
+  &:focus{
+    color: ${props => props.mode === 'dark' ? 'white' : 'black'};
+  } 
 
   &:focus + label,
   &:not(:placeholder-shown) + label {
     top: 0;
     font-size: 12px;
-    background-color: white;
+    background-color:  ${props => props.mode === 'dark' ? '#0d1321' : '#90E0EF'};
+    color:  ${props => props.mode === 'dark' ? 'white' : 'black'};
   }
+
+ 
 `;
 
 export const FloatingLabel = styled.label`
@@ -80,7 +94,7 @@ export const FloatingLabel = styled.label`
   top: 50%;
   left: 10px;
   font-size: 16px;
-  color: black;
+  color: ${props => props.mode === 'dark' ? 'white' : 'black'};
   transform: translateY(-50%);
   padding: 0 5px;
   pointer-events: none;
@@ -88,8 +102,8 @@ export const FloatingLabel = styled.label`
   background-color: transparent;
 `;
 export const SubmitBtn = styled.button`
-  color: white;
-  background-color: black;
+  color: ${props => props.mode === 'dark' ? 'white' : 'black'};;
+  background-color:  ${props => props.mode === 'dark' ? '#0d1321' : '#90E0EF'};
   height: 30px;
   width: 150px;
   border-radius:5px;
@@ -99,7 +113,10 @@ export const SubmitBtn = styled.button`
 
 
 
-const ContactForm = () => {
+const ContactForm = (props) => {
+   const {mode}=props
+   console.log(mode);
+   
    const [data,setData]=useState({
     userName:"",
     subject:"",
@@ -124,24 +141,24 @@ const ContactForm = () => {
     
   }
   return (
-    <Container>
-<Heading>
-    <hr />
+    <Container mode={mode}>
+<Heading mode={mode}>
+    <hr mode={mode} />
     <h1>Contact <span>Me</span></h1>
-    <hr />
+    <hr mode={mode} />
 </Heading>
    <Form onSubmit={handleSubmit}>
    <InputContainer>
-  <StyledInput type="text" required placeholder="" name="userName" value={data.userName} onChange={handleChange}  />
-  <FloatingLabel>Name</FloatingLabel>
+  <StyledInput type="text" required placeholder="" name="userName" value={data.userName} onChange={handleChange}  mode={mode} />
+  <FloatingLabel mode={mode}>Name</FloatingLabel>
 </InputContainer>
    <InputContainer>
-  <StyledInput type="text" required placeholder=" " name="subject"  value={data.subject}  onChange={handleChange} />
-  <FloatingLabel>Subject</FloatingLabel>
+  <StyledInput type="text" required placeholder=" " name="subject"  value={data.subject}  onChange={handleChange} mode={mode} />
+  <FloatingLabel  mode={mode}>Subject</FloatingLabel>
 </InputContainer>
    <InputContainer>
-  <StyledInput type="text" required placeholder=" "  name="message"  value={data.message} onChange={handleChange} />
-  <FloatingLabel>Message</FloatingLabel>
+  <StyledInput type="text" required placeholder=" "  name="message"  value={data.message} onChange={handleChange} mode={mode} />
+  <FloatingLabel  mode={mode}>Message</FloatingLabel>
 </InputContainer>
 <SubmitBtn>Send Message</SubmitBtn>
 

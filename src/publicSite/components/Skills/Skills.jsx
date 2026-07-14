@@ -5,7 +5,8 @@ import CSS from '../../../assets/CSS.jpg'
 import JS from '../../../assets/JS.png'
 import Tailwind from '../../../assets/Tailwind.png'
 import ReactLogo from '../../../assets/React.png'
-const Skills = () => {
+const Skills = (props) => {
+    const {mode}=props
 
  let skills=[
    {
@@ -69,8 +70,9 @@ const Skills = () => {
     const Container=styled.div`
         max-width: 850px;
         margin: auto;
-        border: 1px solid red;
+        /* border: 1px solid red; */
         padding: 10px 10px;
+        background-color: ${props => props.mode === 'dark' ? '#0d1321' : '#90E0EF'};
 
     `
     const Heading=styled.h1`
@@ -79,6 +81,7 @@ const Skills = () => {
         /* border: 1px solid red; */
         animation: ${blink} 1s infinite;
         text-align: center;
+        color: ${props => props.mode === 'dark' ? 'white' : 'black'};
     `
     const SkillsContainer=styled.div`
         width: 100%;
@@ -94,11 +97,13 @@ const Skills = () => {
        max-width: 200px;
        padding: 20px;
         border-radius: 10px;
-        border: 1px solid silver;
+        border: 1px solid;
+        border-color: ${props => props.mode === 'dark' ? 'white' : 'black'};
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
+
     `
     const SkillLogo=styled.div`
        height: 80px;
@@ -112,21 +117,22 @@ const Skills = () => {
     `
     const SkillTitle=styled.p`
            font-size: 20px;
+           color: ${props => props.mode === 'dark' ? 'white' : 'black'};
     `
 
   return (
-    <Container>
-        <Heading>
+    <Container mode={mode}>
+        <Heading mode={mode}>
             Skills
         </Heading>
       <SkillsContainer>
             {skills.map((skill)=>
-               { return <SkillCard>
+               { return <SkillCard  mode={mode}>
                  
                   <SkillLogo>
                <img src={skill.logo}  />
                  </SkillLogo>
-           <SkillTitle>
+           <SkillTitle  mode={mode}>
             {skill.skillTitle}
            </SkillTitle>
                 

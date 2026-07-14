@@ -18,6 +18,7 @@ const Container = styled.div`
   /* border: 2px solid red; */
   height: max-content;
   overflow: hidden;
+  background-color:  ${props => props.mode === 'dark' ? '#0d1321' : '#90E0EF'};
 `;
 
 const Heading = styled.div`
@@ -25,7 +26,7 @@ const Heading = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-
+   color: ${props => props.mode === 'dark' ? 'white' : 'black'};
   h1 {
     margin: 0 10px;
     font-family: 'Poppins', serif;
@@ -41,7 +42,9 @@ const Heading = styled.div`
   hr {
     flex: 1;
     border: none;
-    border-top: 1px solid #ccc;
+    border-top: 0.2px; 
+    border-style: solid;
+    border-color:   ${props => props.mode === 'dark' ? 'white' : 'black'};
   }
 `;
 
@@ -49,6 +52,7 @@ const Para = styled.p`
   text-align: center;
   font-size: 20px;
   width: 100%;
+  color: ${props => props.mode === 'dark' ? 'white' : 'black'};
 `;
 
 const IntroSection = styled.div`
@@ -95,7 +99,8 @@ padding-right: 80px;
 padding-left: 80px;
   flex: 2;
   font-size: 1.1rem;
-  line-height: 1.6;
+  line-height: 1.6rem;
+  color: ${props => props.mode === 'dark' ? 'white' : 'black'};
 
 
   /* @media ${device.tab}{
@@ -114,7 +119,8 @@ padding-left: 80px;
 const Dedication = styled.div`
   padding: 0 80px;
   text-align: center;
-
+   color:   ${props => props.mode === 'dark' ? 'white' : 'black'};
+ 
    @media ${device.md}{
       padding-inline: 90px;
     }
@@ -123,23 +129,26 @@ const Dedication = styled.div`
     }
 `;
 
-const AboutMe = () => {
+const AboutMe = (props) => {
+  const {mode}=props;
+  console.log("mode in About me" ,mode);
+  
   return (
-    <Container>
-      <Heading>
-        <hr />
+    <Container mode={mode}>
+      <Heading mode={mode}>
+        <hr mode={mode}/>
         <h1>
           About <span>Me</span>
         </h1>
-        <hr />
+        <hr mode={mode} />
       </Heading>
-      <Para>Allow me to introduce MYSELF</Para>
+      <Para mode={mode}>Allow me to introduce MYSELF</Para>
 
       <IntroSection>
         <ImgContainer>
           <MyImg src={myImage} alt="my image" />
         </ImgContainer>
-        <Introduction>
+        <Introduction mode={mode}>
           I am Abdullah Khan, a dedicated Frontend Developer with a strong foundation in web and
           app development. I hold a Bachelor's degree in Computer Science from Govt. Municipal Degree
           College, Faisalabad. Over the course of my academic journey, I have honed my skills in HTML,
@@ -148,7 +157,7 @@ const AboutMe = () => {
           that combine functionality with clean, responsive design.
         </Introduction>
       </IntroSection>
-      <Dedication>
+      <Dedication mode={mode}>
        I continuously work on improving my skills to stay sharp and deliver my best in every project I take on
       </Dedication>
     </Container>
